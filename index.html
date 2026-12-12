@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>冬夜水晶球 · Snowglobe Letter</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-ambience"></div>
+
+  <main class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="top-bar">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span>冬夜水晶球 · NO.01</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-open-editor" class="icon-btn primary-outline" type="button">
+          ✦ 装一颗送 TA
+        </button>
+      </div>
+    </header>
+
+    <!-- 情绪标题 -->
+    <section class="hero-header">
+      <div id="hero-to" class="hero-to">TO · 远方的你</div>
+      <h1 id="hero-title" class="hero-title">把这一年的冬天，装进水晶球</h1>
+      <p id="hero-sub" class="hero-sub">轻点球内 4 颗星光拆开回忆，晃动它为你下一场雪</p>
+    </section>
+
+    <!-- 核心水晶球互动区 -->
+    <section class="globe-stage">
+      <div class="canvas-wrap">
+        <canvas id="snowglobe-canvas" aria-label="冬夜水晶球互动画面"></canvas>
+      </div>
+
+      <div class="progress-bar">
+        <div class="star-dots" id="star-dots">
+          <span class="star-dot" data-id="m1"></span>
+          <span class="star-dot" data-id="m2"></span>
+          <span class="star-dot" data-id="m3"></span>
+          <span class="star-dot" data-id="m4"></span>
+        </div>
+        <span id="progress-text">已点亮 0/4 枚冬日星光</span>
+      </div>
+    </section>
+
+    <!-- 底部控制栏 -->
+    <section class="bottom-dock">
+      <div class="theme-pills" id="theme-pills">
+        <button type="button" class="theme-chip active" data-theme="hearth">壁炉暖金</button>
+        <button type="button" class="theme-chip" data-theme="aurora">极光蓝夜</button>
+        <button type="button" class="theme-chip" data-theme="blush">初雪粉雾</button>
+      </div>
+
+      <div class="action-row">
+        <button id="btn-shake" class="dock-btn" type="button">❄️ 摇一摇</button>
+        <button id="btn-music" class="dock-btn" type="button">🎵 八音盒</button>
+        <button id="btn-letter" class="dock-btn letter-btn" type="button">✉️ 冬夜回信</button>
+      </div>
+
+      <div class="footer-tip">拖动或摇晃水晶球可卷起飞雪 · 点击底座铭牌也可拆信</div>
+    </section>
+  </main>
+
+  <!-- 拍立得记忆卡片弹窗 -->
+  <div id="memory-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="polaroid-card">
+      <div class="polaroid-photo-frame" id="polaroid-frame"></div>
+      <div class="polaroid-meta">
+        <span id="polaroid-tag">01 · 暖意</span>
+        <span id="polaroid-date">2026.12</span>
+      </div>
+      <h3 id="polaroid-title" class="polaroid-title"></h3>
+      <p id="polaroid-note" class="polaroid-note"></p>
+      <div class="polaroid-footer">
+        <span id="polaroid-hint" class="polaroid-hint">已点亮这颗星光</span>
+        <button id="btn-close-memory" class="polaroid-btn" type="button">收进心底</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 最终冬夜信笺（贺卡）弹窗 -->
+  <div id="letter-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="letter-sheet">
+      <div class="wax-seal">雪</div>
+      <div id="letter-to-line" class="letter-to">致：远方的你</div>
+      <h3 id="letter-heading" class="letter-heading">写给你的冬夜回信</h3>
+      <div id="letter-body" class="letter-body"></div>
+      <div id="letter-sign" class="letter-sign">—— 林晚</div>
+      <div class="letter-actions">
+        <button id="btn-letter-make" type="button">我也装一颗送人</button>
+        <button id="btn-close-letter" class="dark-btn" type="button">合上信笺</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIY 制作与导出抽屉 -->
+  <div id="editor-drawer" class="drawer-backdrop" role="dialog" aria-modal="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2>装一颗专属水晶球</h2>
+        <button id="btn-close-editor" class="close-x" type="button" aria-label="关闭">×</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="form-section">
+          <div class="section-label">基础信息与底座刻字</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="inp-to">送给谁（称呼）</label>
+              <input id="inp-to" type="text" maxlength="16" />
+            </div>
+            <div class="field">
+              <label for="inp-from">落款（你的名字）</label>
+              <input id="inp-from" type="text" maxlength="16" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="inp-plaque">底座黄铜铭牌刻字</label>
+            <input id="inp-plaque" type="text" maxlength="20" />
+          </div>
+          <div class="field">
+            <label for="inp-sub">顶部寄语副标题</label>
+            <input id="inp-sub" type="text" maxlength="40" />
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-label">冬夜回信（最终贺卡）</div>
+          <div class="field">
+            <label for="inp-letter-title">信笺标题</label>
+            <input id="inp-letter-title" type="text" maxlength="24" />
+          </div>
+          <div class="field">
+            <label for="inp-letter-body">信件正文</label>
+            <textarea id="inp-letter-body" rows="5"></textarea>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-label">4 枚球内记忆星光（可配拍立得照片）</div>
+          <div id="memories-editor-list"></div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="footer-btn-row">
+          <button id="btn-copy-link" class="export-btn" type="button">🔗 复制分享链接</button>
+          <button id="btn-export-html" class="export-btn accent-fill" type="button">📦 导出离线永久版</button>
+        </div>
+        <div class="export-note">
+          纯文字配置可直接分享链接；上传了照片建议点「导出离线永久版」，生成单个 HTML 文件发给 TA，永久不失效
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./themes.js"></script>
+  <script src="./musicBox.js"></script>
+  <script src="./snowglobe.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
